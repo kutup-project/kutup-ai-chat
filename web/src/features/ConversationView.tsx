@@ -4,7 +4,7 @@ import { Archive, ArrowDown, ChevronDown, Download, FileText, FolderKanban, Imag
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { useConversations, useSession } from '../App'
-import { api, sendMessage, serverMessage } from '../api'
+import { api, sendMessage, serverMessage, type ReasoningEffort } from '../api'
 import type { Compaction, ContextInfo, Conversation, FileSummary, Message } from '../types'
 import { Button } from '../ui/components/button'
 import {
@@ -26,6 +26,7 @@ import { cn } from '../ui/lib/cn'
 import { Composer } from './Composer'
 import { FileDrawer } from './FileDrawer'
 import { ModelPicker } from './ModelPicker'
+import { ReasoningPicker } from './ReasoningPicker'
 import { useShellNav } from '../ui/components/app-shell'
 import { useUsage } from './Usage'
 import { AssistantMessage, StreamingMessage, UserBubble } from './MessageBubble'
@@ -41,6 +42,7 @@ interface Draft {
 }
 
 const WEB_KEY = 'kutup-ai-chat.web'
+const REASONING_KEY = 'kutup-ai-chat.reasoningEffort'
 
 function readWeb(): boolean {
   try {
@@ -50,9 +52,28 @@ function readWeb(): boolean {
   }
 }
 
+function readReasoning(): ReasoningEffort {
+  try {
+    const v = localStorage.getItem(REASONING_KEY)
+    if (v === 'low' || v === 'medium' || v === 'high' || v === 'xhigh') return v
+  } catch {
+    // ignore
+  }
+  return 'medium'
+}
+
 export function ConversationView({ conversationId }: { conversationId: string | null }) {
   const me = useSession()
   const [web, setWeb] = useState(readWeb)
+  const [reasoningEffort, setReasoningEffortState] = useState<ReasoningEffort>(readReasoning)
+  const setReasoningEffort = (next: ReasoningEffort) => {
+    setReasoningEffortState(next)
+    try {
+      localStorage.setItem(REASONING_KEY, next)
+    } catch {
+      // remembered for this page only
+    }
+  }
   const toggleWeb = () =>
     setWeb((on) => {
       try {
@@ -238,6 +259,7 @@ export function ConversationView({ conversationId }: { conversationId: string | 
           replace_from: replaceFrom,
           tools: me.tools && web,
           file_ids: uploadedIds.length ? uploadedIds : undefined,
+          reasoning_effort: reasoningEffort,
         },
         {
           user: ({ message, conversation }) => {
@@ -506,6 +528,7 @@ export function ConversationView({ conversationId }: { conversationId: string | 
                 }
                 controls={
                   <>
+                    <ReasoningPicker value={reasoningEffort} onChange={setReasoningEffort} disabled={generating} />
                     <ModelPicker value={model} options={modelOptions} onChange={(v) => void changeModel(v)} disabled={generating} />
                     {context ? (
                       <ContextMeter info={context} onCompact={!generating && messages.length >= 4 ? () => setCompactOpen(true) : undefined} />

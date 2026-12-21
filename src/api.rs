@@ -1323,6 +1323,9 @@ struct SendBody {
     /// Public IDs of conversation files attached to this message.
     #[serde(default)]
     file_ids: Vec<String>,
+    /// Optional reasoning depth forwarded to the gateway ("low" | "medium" | "high" | "xhigh").
+    #[serde(default)]
+    reasoning_effort: Option<String>,
 }
 
 /// Removes the conversation from the running map when the generation ends (or never starts).
@@ -1355,6 +1358,16 @@ async fn send_message(
         )
         .param("max", MAX_MESSAGE_CHARS));
     }
+    let reasoning_effort = match b.reasoning_effort.as_deref().map(str::trim) {
+        None | Some("") => None,
+        Some(v) if matches!(v, "low" | "medium" | "high" | "xhigh") => Some(v.to_string()),
+        Some(_) => {
+            return Err(ApiError::bad(
+                "invalid_reasoning_effort",
+                "reasoning_effort must be low, medium, high, or xhigh",
+            ));
+        }
+    };
     let mut conv = db::get_conversation(&st.pool, u.user.id, id)
         .await?
         .ok_or(ApiError::NotFound)?;
@@ -1422,6 +1435,7 @@ async fn send_message(
             username: u.user.username,
             max_tokens: limits.limits.max_output_tokens,
             tools: b.tools.unwrap_or(true),
+            reasoning_effort,
         },
         conv,
         history,
@@ -1481,6 +1495,7 @@ async fn compact_conversation(
         username: u.user.username.clone(),
         max_tokens: limits.limits.max_output_tokens,
         tools: false,
+        reasoning_effort: None,
     };
     // the stream is only used for reply generation; here events are dropped
     let (tx, _rx) = mpsc::channel::<Event>(8);
@@ -1545,6 +1560,8 @@ struct Caller {
     max_tokens: Option<i64>,
     /// The user left web tools switched on for this message.
     tools: bool,
+    /// Optional reasoning depth forwarded to the gateway.
+    reasoning_effort: Option<String>,
 }
 
 async fn generate(
@@ -1633,8 +1650,12 @@ async fn generate(
         } else {
             None
         };
+        let extra = caller
+            .reasoning_effort
+            .as_deref()
+            .map(|e| json!({ "reasoning_effort": e }));
         let started = tokio::select! {
-            r = st.upstream.stream_chat(&conv.model, &msgs, &caller.username, caller.max_tokens, offer, None, Some(&session_id)) => Some(r),
+            r = st.upstream.stream_chat(&conv.model, &msgs, &caller.username, caller.max_tokens, offer, extra.as_ref(), Some(&session_id)) => Some(r),
             _ = cancel.cancelled() => None,
         };
         let resp = match started {

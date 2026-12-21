@@ -237,6 +237,21 @@ export const en = {
     stop: 'Stop generating',
     caveat: 'Answers can be wrong; check what matters.',
   },
+  reasoningEffort: {
+    label: 'Reasoning effort',
+    short: {
+      low: 'Low',
+      medium: 'Med',
+      high: 'High',
+      xhigh: 'XHigh',
+    },
+    levels: {
+      low: 'Low (fast)',
+      medium: 'Medium (balanced)',
+      high: 'High (deep)',
+      xhigh: 'XHigh (max)',
+    },
+  },
   settings: {
     title: 'Settings',
     signedInAs: 'Signed in as {{name}}.',
@@ -335,6 +350,7 @@ export const en = {
     models_unavailable: 'The models could not be loaded: {{detail}}',
     system_prompt_too_long: 'The system prompt is limited to {{max}} characters.',
     message_empty: 'The message is empty.',
+    invalid_reasoning_effort: 'Reasoning effort must be low, medium, high, or xhigh.',
     message_too_long: 'The message is limited to {{max}} characters.',
     reply_running: 'A reply is still being generated.',
     reply_not_saved: 'The reply could not be saved.',

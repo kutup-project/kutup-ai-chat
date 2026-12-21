@@ -236,6 +236,21 @@ export const tr: Messages = {
     stop: 'Oluşturmayı durdur',
     caveat: 'Yanıtlar yanlış olabilir; önemli olanı kontrol edin.',
   },
+  reasoningEffort: {
+    label: 'Düşünme derinliği',
+    short: {
+      low: 'Düşük',
+      medium: 'Orta',
+      high: 'Yüksek',
+      xhigh: 'Maks',
+    },
+    levels: {
+      low: 'Düşük (hızlı)',
+      medium: 'Orta (dengeli)',
+      high: 'Yüksek (derin)',
+      xhigh: 'Maks (en derin)',
+    },
+  },
   settings: {
     title: 'Ayarlar',
     signedInAs: '{{name}} olarak oturum açıldı.',
@@ -332,6 +347,7 @@ export const tr: Messages = {
     models_unavailable: 'Modeller yüklenemedi: {{detail}}',
     system_prompt_too_long: 'Sistem istemi en fazla {{max}} karakter olabilir.',
     message_empty: 'Mesaj boş.',
+    invalid_reasoning_effort: 'Düşünme derinliği düşük, orta, yüksek veya maksimum olmalıdır.',
     message_too_long: 'Mesaj en fazla {{max}} karakter olabilir.',
     reply_running: 'Hâlâ bir yanıt oluşturuluyor.',
     reply_not_saved: 'Yanıt kaydedilemedi.',

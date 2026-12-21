@@ -216,10 +216,18 @@ export interface StreamHandlers {
   error?: (d: ServerError) => void
 }
 
+export type ReasoningEffort = 'low' | 'medium' | 'high' | 'xhigh'
+
 /** Sends a message and reads the server-sent events of the reply until the stream ends. */
 export async function sendMessage(
   conversationId: string,
-  body: { content: string; replace_from?: number; tools?: boolean; file_ids?: string[] },
+  body: {
+    content: string
+    replace_from?: number
+    tools?: boolean
+    file_ids?: string[]
+    reasoning_effort?: ReasoningEffort
+  },
   handlers: StreamHandlers,
 ): Promise<void> {
   const res = await fetch(`/api/conversations/${conversationId}/messages`, {
