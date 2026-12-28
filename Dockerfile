@@ -2,7 +2,7 @@
 #
 #   docker build -t kutup-ai-chat .
 #
-# The published image (ghcr.io/kutup-project/kutup-home-ai-chat,
+# The published image (ghcr.io/kutup-project/kutup-ai-chat,
 # made by deploy/release.Dockerfile) has the same layout.
 # distroless, unprivileged (65532).
 # Configuration (mounted): /etc/kutup-ai-chat/config.toml.

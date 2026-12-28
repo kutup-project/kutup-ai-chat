@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-kutup-sandbox: Minimal, stateless, bearer-authenticated HTTP runner for kutup-home-ai-chat.
+kutup-sandbox: Minimal, stateless, bearer-authenticated HTTP runner for kutup-ai-chat.
 
 Executes untrusted Python or bash code inside an isolated Docker container backed by gVisor
 (`--runtime=runsc`), with:

@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/chat-dark.png" />
-  <img src="docs/screenshots/chat.png" alt="Kutup Home AI Chat: a conversation with code" width="900" />
+  <img src="docs/screenshots/chat.png" alt="Kutup AI Chat: a conversation with code" width="900" />
 </picture>
 
-# kutup-home-ai-chat
+# kutup-ai-chat
 
 **Chat with your own models: a fast web UI for any OpenAI-compatible server, with web search, page reading and long conversations that compact themselves.**
 
@@ -19,15 +19,12 @@ A small self-hosted chat UI for any OpenAI-compatible endpoint (vLLM, llama.cpp,
 static web frontend and one Rust binary that keeps users and chat history in SQLite. It is part of
 **Kutup Home**, a set of self-hosted apps by the author of [Kutup](https://github.com/kutup-project/kutup);
 each app can be used alone. This one optionally works with
-[kutup-home-ai-gateway](https://github.com/kutup-project/kutup-home-ai-gateway) (or any other
+[kutup-ai-gateway](https://github.com/kutup-project/kutup-ai-gateway) (or any other
 OpenAI-compatible endpoint) as the model server,
 [kutup-home-crawl](https://github.com/kutup-project/kutup-home-crawl) to read web pages and PDFs,
 [SearXNG](https://github.com/searxng/searxng) for web search and
 [kutup-home-account](https://github.com/kutup-project/kutup-home-account) (or another OpenID Connect
 provider) for sign-in.
-
-The repository is `kutup-home-ai-chat`; the binary, the systemd unit, the default paths and the
-environment variables are named `kutup-ai-chat` / `KUTUP_AI_CHAT_*`.
 
 > **Status:** version 0.1.0, early. It is used by its author at home, and the configuration and
 > API may still change.
@@ -108,14 +105,14 @@ On Linux with systemd (x86-64 or ARM64), as root. The latest release, a static b
 web UI, checked against its SHA-256:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/kutup-project/kutup-home-ai-chat/main/install.sh | sudo sh
+curl -fsSL https://raw.githubusercontent.com/kutup-project/kutup-ai-chat/main/install.sh | sudo sh
 ```
 
 Or from a clone, which builds the checked-out commit in Docker (nothing else is needed):
 
 ```sh
-git clone https://github.com/kutup-project/kutup-home-ai-chat
-cd kutup-home-ai-chat
+git clone https://github.com/kutup-project/kutup-ai-chat
+cd kutup-ai-chat
 sudo ./install.sh                 # sudo ./install.sh --release   installs the latest release instead
 ```
 
@@ -181,7 +178,8 @@ the way in when `password_login = false` and no admin is linked yet.
 ### Docker
 
 Images for linux/amd64 and linux/arm64 are published with each release:
-`ghcr.io/kutup-project/kutup-home-ai-chat:<version>` (and `:latest`). They are distroless and
+`ghcr.io/kutup-project/kutup-ai-chat:<version>` (and `:latest`; 0.1.0 was published as
+`ghcr.io/kutup-project/kutup-home-ai-chat`). They are distroless and
 run unprivileged; the configuration is mounted at `/etc/kutup-ai-chat/config.toml` and the
 database lives in the volume `/var/lib/kutup-ai-chat`. The paths and the listen address in
 `config.example.toml` already fit the image. With
@@ -189,8 +187,8 @@ database lives in the volume `/var/lib/kutup-ai-chat`. The paths and the listen 
 
 ```sh
 mkdir kutup-ai-chat && cd kutup-ai-chat
-curl -fsSLO https://raw.githubusercontent.com/kutup-project/kutup-home-ai-chat/main/deploy/compose/compose.yaml
-curl -fsSL -o config.toml https://raw.githubusercontent.com/kutup-project/kutup-home-ai-chat/main/config.example.toml
+curl -fsSLO https://raw.githubusercontent.com/kutup-project/kutup-ai-chat/main/deploy/compose/compose.yaml
+curl -fsSL -o config.toml https://raw.githubusercontent.com/kutup-project/kutup-ai-chat/main/config.example.toml
 "${EDITOR:-vi}" config.toml        # allowed_origins and [upstream]
 install -m 600 /dev/null env       # then add KUTUP_AI_CHAT_UPSTREAM_KEY=... if the upstream needs a key
 docker compose up -d

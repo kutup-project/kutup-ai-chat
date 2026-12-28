@@ -2,11 +2,11 @@
 # Installs or upgrades kutup-ai-chat on Linux with systemd. Run as root.
 #
 # The latest release (a static binary and the web UI, checked against its SHA-256):
-#   curl -fsSL https://raw.githubusercontent.com/kutup-project/kutup-home-ai-chat/main/install.sh | sudo sh
+#   curl -fsSL https://raw.githubusercontent.com/kutup-project/kutup-ai-chat/main/install.sh | sudo sh
 #
 # From a clone (builds the checked-out commit in Docker):
-#   git clone https://github.com/kutup-project/kutup-home-ai-chat
-#   cd kutup-home-ai-chat
+#   git clone https://github.com/kutup-project/kutup-ai-chat
+#   cd kutup-ai-chat
 #   sudo ./install.sh
 #
 # Options:
@@ -18,7 +18,7 @@
 # /var/backups/kutup-ai-chat, replaces the program and the web UI, and starts it again.
 set -eu
 
-REPO=kutup-project/kutup-home-ai-chat
+REPO=kutup-project/kutup-ai-chat
 SERVICE=kutup-ai-chat
 BIN=/usr/local/bin/kutup-ai-chat
 SHARE=/usr/local/share/kutup-ai-chat

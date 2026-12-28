@@ -4,7 +4,7 @@
 
 ## Summary
 
-Bring a Claude Web / ChatGPT Web–grade document, editing, and code environment to `kutup-home-ai-chat` in four clean phases:
+Bring a Claude Web / ChatGPT Web–grade document, editing, and code environment to `kutup-ai-chat` in four clean phases:
 
 1. **Phase 1 — Files, Vision Uploads & Native Editing (Artifacts):** Upload/paste files & images into a chat, inspect/search/edit text & code natively with version history (`v1, v2, …`), and preview/diff/download in a sandboxed Artifacts drawer — **zero extra VMs required**.
 2. **Phase 2 — Projects:** Group chats with shared instructions and shared project files (prefix-cache-safe auto-inline cap + FTS5 search/read for large documents).
