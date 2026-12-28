@@ -2,7 +2,7 @@
 // missing key a build error). Shared keys (common, shell, theme, editor) use
 // Kutup's names so the copied ui/ components find them.
 export const en = {
-  brand: { name: 'Kutup Home', app: 'AI Chat' },
+  brand: { name: 'Kutup AI', app: 'Chat' },
   common: {
     breadcrumb: 'Breadcrumb',
     cancel: 'Cancel',
